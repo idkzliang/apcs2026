@@ -18,7 +18,7 @@ public class ArrayToolbox
     }
     
     //Add nomus to every element of grades , capping any scores at 100
-    public static void curveScore(int[] grades, int bonus) {
+    public static void curveScores(int[] grades, int bonus) {
         for(int i=0; i < grades.length; i++){
             grades[i] += bonus;
             if (grades[i] > 100)
@@ -55,4 +55,38 @@ public class ArrayToolbox
         
         return -1;
     }
+    // Selection Sort runs in quadratic time 0(n^2)
+    public static void selectionSort(int[] arr){
+        for(int i = 0; i < arr.length - 1; i++){
+            int minIndex = i;
+            
+        // Find the index of the smallest element in the unsorted region
+        for(int j = i + 1; j < arr.length; j++){
+            if (arr[j] < arr[minIndex])
+                minIndex = j;
+    
+    
+        // Swap te found minimum into position i
+        int temp = arr[i];
+        arr[i] = arr[minIndex];
+        arr[minIndex] = temp;
+        }
+    }
+}
+//Best Case: Linear Time 0(n)
+//Wosrt Case: Quaratic Time 0(n^2)
+    public static void insertionSort(int[] arr){
+        for (int i = 0; i < arr.length; i++){
+            int key = arr[i]; //Element tp insert into the sorted portion
+            int j = i - 1;
+            
+            // Shift elements greater than key to the right
+            while(j >= 0 && arr[j] > key){
+                arr[j + 1] = arr[j];
+                j--;
+            }
+            
+            arr[j + 1] = key;
+    }
+}
 }
